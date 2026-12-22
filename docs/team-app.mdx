@@ -1,0 +1,18 @@
+---
+title: The team app
+description: "What the full multiplayer web app did: OAuth login with two-factor codes, profiles, friends, chat rooms, matchmaking, a ladder and spectating."
+---
+
+The original was a single-page app built by a small team as a personal learning project, in Vue 3 with a NestJS API, PostgreSQL through TypeORM, and socket.io for everything live. It ran as Docker Compose services: the database, the API, the front end and an admin UI.
+
+| Feature | How |
+| --- | --- |
+| Login | OAuth through an identity provider, then a JWT; optional two-factor codes with an authenticator app (TOTP) |
+| Profiles | Avatar, stats, match history, achievements, online status over a websocket |
+| Friends | Requests, accept, block, with a history of events |
+| Chat | Public, private and password rooms, direct messages, admins, mutes and bans |
+| Pong | Matchmaking queue, ladder games, practice against the computer, spectators, invitations from the chat |
+
+## What is in this repo
+
+Only the parts that are about the game: the engine, the multiplayer server module and a browser demo. The rest of the app stays private: it is team code with third-party images and settings that only made sense on the network it ran on.

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pong online: play it in your browser</title>
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="version" content="__VERSION__">
+<meta name="description" content="Pong from a realtime multiplayer web app: the same game engine the server ran, playing in your browser against the computer or a friend on one screen. Works on phones.">
+<link rel="canonical" href="__SITE_URL__/demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pong online · manuel.software">
+<meta property="og:url" content="__SITE_URL__/demo/">
+<meta property="og:title" content="Pong online, in your browser">
+<meta property="og:description" content="The real game engine from a realtime multiplayer web app. Play the computer or a friend on one screen, on desktop or phone.">
+<meta property="og:image" content="__SITE_URL__/demo/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pong court with two paddles, a puck and the score">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pong online, in your browser">
+<meta name="twitter:description" content="The real game engine from a realtime multiplayer web app. Play the computer or a friend on one screen.">
+<meta name="twitter:image" content="__SITE_URL__/demo/og.jpg">
+<meta name="twitter:image:alt" content="A pong court with two paddles, a puck and the score">
+<meta name="author" content="Manuel Sousa">
+<meta name="theme-color" content="#2b2b2b">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; background: #2b2b2b; color: #f2f2f2; display: flex; flex-direction: column; align-items: center;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow-x: hidden; }
+  h1 { font-size: 1.25rem; margin: 4px 0 10px; }
+  #court { width: min(100%, 900px, calc((100dvh - 170px) * 4 / 3)); aspect-ratio: 4 / 3; height: auto; border-radius: 8px; touch-action: none; display: block; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
+  button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #666; background: #3a3a3a; color: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: #f2f2f2; color: #1a1a1a; border-color: #f2f2f2; }
+  #play { background: #2f6fed; border-color: #2f6fed; }
+  #status { min-height: 1.5em; margin: 0 0 6px; text-align: center; }
+  p.help a { color: #9db8ff; }
+  p.help { color: #bbb; font-size: .9rem; max-width: 640px; text-align: center; margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<h1>Pong</h1>
+<div class="bar" role="group" aria-label="Opponent">
+  <button data-mode="computer" aria-pressed="true">Vs computer</button>
+  <button data-mode="friend" aria-pressed="false">Two players</button>
+  <button id="play">Play</button>
+</div>
+<p id="status" role="status"></p>
+<canvas id="court" width="800" height="600" aria-label="Pong court">Your browser can't show the game.</canvas>
+<p class="help">Keyboard: W and S or the arrow keys, Space to pause. Touch: hold your finger on your half of the court. This runs the same engine the multiplayer server ran, with the network taken out.</p>
+<p class="help">Build <code>__VERSION__</code> · <a href="../">docs</a> · <a href="https://github.com/manuel-software/pong-online">source</a></p>
+<!--APP-->
+</body>
+</html>

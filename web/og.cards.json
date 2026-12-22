@@ -1,0 +1,24 @@
+[
+  {
+    "out": "../docs/assets/og.jpg",
+    "path": "pong-online",
+    "title": [
+      "Pong, played",
+      "over the network."
+    ],
+    "meta": "typescript · nestjs · websockets",
+    "image": "../docs/assets/card.png",
+    "position": "center"
+  },
+  {
+    "out": "../docs/assets/og-demo.jpg",
+    "path": "pong-online/demo",
+    "title": [
+      "Pong online,",
+      "in your browser."
+    ],
+    "meta": "vs computer · two players · touch",
+    "image": "../docs/assets/card.png",
+    "position": "center"
+  }
+]

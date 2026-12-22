@@ -1,0 +1,27 @@
+---
+title: Engine
+description: "The pong engine: a fixed 800 by 600 court, a puck that speeds up and angles off the paddles, and a computer player that predicts where the puck will land."
+---
+
+The engine lives in [engine/](https://github.com/manuel-software/pong-online/tree/main/engine). It has no dependencies, no timers and no drawing: something else calls `update()` at a fixed rate and reads the state back. That is what let the same code run on the server and, here, in the browser.
+
+| File | Role |
+| --- | --- |
+| `lib/Pong.ts` | One match: court size, scores, status, and `update()` that moves everything one tick |
+| `lib/Puck.ts` | Position, horizontal `speed` and vertical `gravity`, bounces off walls and paddles |
+| `lib/Paddle.ts` | Player or computer paddle, with `moveAI` and the trajectory prediction |
+| `lib/Rect.ts` | The rectangle every object is, with the overlap test |
+| `types.ts` | Sides, directions, sizes and options |
+| `game-status.ts` | `starting`, `playing`, `finished`, `suspended`, shared with the server's database |
+
+## One tick
+
+`update()` moves the puck, checks the walls, checks both paddles, and scores when the puck passes one. A paddle hit sends the puck back and changes its angle by where it struck the paddle, so a hit near the edge comes off steeper.
+
+## The computer player
+
+`moveAI` only moves while the puck is coming towards it. It predicts where the puck will cross its side, bouncing the path off the top and bottom walls with `ballTrajectory`, then steps towards that point at the paddle's speed. The step size is the whole difficulty: it cannot teleport, so a fast, steep puck can still beat it.
+
+## Tests
+
+`web/e2e/demo.spec.ts` drives the engine through the demo page: a puck placed past a paddle scores, the computer paddle follows the puck, keys and touch move the player paddle, and the court fits a phone screen.
