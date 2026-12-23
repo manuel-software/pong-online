@@ -1,4 +1,12 @@
 {
   "title": "pong online",
-  "pages": ["index", "---Game---", "engine", "multiplayer", "---Project---", "team-app"]
+  "pages": [
+    "index",
+    "---Game---",
+    "engine",
+    "multiplayer",
+    "chat",
+    "---Project---",
+    "team-app"
+  ]
 }

@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="version" content="__VERSION__">
-<meta name="description" content="Pong from a realtime multiplayer web app: the same game engine the server ran, playing in your browser against the computer or a friend on one screen. Works on phones.">
+<meta name="description" content="Pong from a realtime multiplayer web app: the same game engine the server ran, playing in your browser against the computer or a friend, with the app's chat next to it. Works on phones.">
 <link rel="canonical" href="__SITE_URL__/demo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pong online · manuel.software">
@@ -31,23 +31,47 @@
 <meta name="theme-color" content="#2b2b2b">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
 <style>
-  :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+/*TOKENS*/
+  :root { color-scheme: dark; font-family: var(--ms-font-sans); }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100dvh; background: #2b2b2b; color: #f2f2f2; display: flex; flex-direction: column; align-items: center;
+  body { margin: 0; min-height: 100dvh; background: var(--background); color: var(--foreground);
     padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow-x: hidden; }
-  h1 { font-size: 1.25rem; margin: 4px 0 10px; }
-  #court { width: min(100%, 900px, calc((100dvh - 170px) * 4 / 3)); aspect-ratio: 4 / 3; height: auto; border-radius: 8px; touch-action: none; display: block; }
-  .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
-  button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #666; background: #3a3a3a; color: inherit; cursor: pointer; }
-  button[aria-pressed="true"] { background: #f2f2f2; color: #1a1a1a; border-color: #f2f2f2; }
-  #play { background: #2f6fed; border-color: #2f6fed; }
+  header { display: flex; align-items: baseline; gap: var(--space-3); max-width: 1280px; margin: 0 auto var(--space-3); }
+  h1 { font-size: 1.25rem; margin: 0; letter-spacing: -.01em; }
+  .tag { font: 12px var(--ms-font-mono); color: var(--muted-foreground); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; }
+  main { display: grid; gap: var(--space-4); max-width: 1280px; margin: 0 auto; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { main { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; } }
+  .arena { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  #court { width: min(100%, 900px, calc((100dvh - 170px) * 4 / 3)); aspect-ratio: 4 / 3; height: auto; border-radius: var(--radius); touch-action: none; display: block; border: 1px solid var(--border); }
+  .bar { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin: 0 0 var(--space-2); }
+  button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--secondary-button-border); background: var(--secondary); color: inherit; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  #play, .play { background: var(--accent); border-color: var(--accent); color: var(--accent-foreground); }
   #status { min-height: 1.5em; margin: 0 0 6px; text-align: center; }
-  p.help a { color: #9db8ff; }
-  p.help { color: #bbb; font-size: .9rem; max-width: 640px; text-align: center; margin: 6px 0 0; }
+  p.help a { color: var(--accent-text); }
+  p.help { color: var(--muted-foreground); font-size: .9rem; max-width: 640px; text-align: center; margin: 6px 0 0; }
+  #chat { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); height: min(70dvh, 620px); min-height: 360px; }
+  #chat h2 { font-size: .95rem; margin: 0; padding: var(--space-3) var(--space-3) 0; }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+  .tab { min-height: 32px; padding: 0 12px; border-radius: 16px; font-size: .85rem; white-space: nowrap; background: transparent; }
+  .tab[aria-selected="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .tab.unread::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 6px; vertical-align: middle; }
+  .log { list-style: none; margin: 0; padding: var(--space-3); overflow-y: auto; flex: 1; font: 13px/1.55 var(--ms-font-mono); }
+  .msg { margin: 0 0 2px; overflow-wrap: anywhere; }
+  .msg .at { color: var(--faint); margin-right: 6px; }
+  .msg .play { min-height: 28px; padding: 0 10px; font-size: 12px; margin-left: 4px; }
+  .msg.welcome { color: #38bdf8; } .msg.info { color: #7dd3fc; } .msg.joined { color: #3fcf8e; }
+  .msg.left { color: var(--muted-foreground); } .msg.kicked, .msg.banned { color: var(--destructive); }
+  .msg.muted { color: #f5a524; } .msg.command { color: var(--muted-foreground); } .msg.game { color: #c084fc; }
+  form.say { display: flex; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-top: 1px solid var(--border); }
+  form.say input { flex: 1; min-width: 0; min-height: 44px; font: 16px var(--ms-font-mono); padding: 0 12px; border-radius: 22px; border: 1px solid var(--input); background: var(--background); color: inherit; }
+  .note { margin: 0; padding: 0 var(--space-3) var(--space-3); font-size: .8rem; color: var(--muted-foreground); }
 </style>
 </head>
 <body>
-<h1>Pong</h1>
+<header><h1>Pong online</h1><span class="tag">demo</span></header>
+<main>
+<section class="arena" aria-label="Game">
 <div class="bar" role="group" aria-label="Opponent">
   <button data-mode="computer" aria-pressed="true">Vs computer</button>
   <button data-mode="friend" aria-pressed="false">Two players</button>
@@ -57,6 +81,15 @@
 <canvas id="court" width="800" height="600" aria-label="Pong court">Your browser can't show the game.</canvas>
 <p class="help">Keyboard: W and S or the arrow keys, Space to pause. Touch: hold your finger on your half of the court. This runs the same engine the multiplayer server ran, with the network taken out.</p>
 <p class="help">Build <code>__VERSION__</code> · <a href="../">docs</a> · <a href="https://github.com/manuel-software/pong-online">source</a></p>
+</section>
+<aside id="chat" aria-label="Chat">
+<h2>Chat</h2>
+<div class="tabs" role="tablist" aria-label="Rooms"></div>
+<ol class="log" aria-live="polite"></ol>
+<form class="say"><input aria-label="Message" placeholder="Say hi, or type /help" autocomplete="off" enterkeyhint="send"><button type="submit">Send</button></form>
+<p class="note">Demo: the chat rules are the app's, the people are made up and run in your browser. Try <code>/msg kai</code> or <code>/invite kai</code>.</p>
+</aside>
+</main>
 <!--APP-->
 </body>
 </html>

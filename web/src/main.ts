@@ -5,6 +5,7 @@
 import { Pong } from "../../engine/lib";
 import { Side, Direction } from "../../engine/types";
 import { GameStatus } from "../../engine/game-status";
+import { mountChat } from "./chat-ui";
 
 type Mode = "computer" | "friend";
 
@@ -19,6 +20,8 @@ let mode: Mode = (new URLSearchParams(location.hash.slice(1)).get("mode") as Mod
 let game = new Pong(mode === "computer");
 let paused = true;
 let ended = false;
+// Set when a match comes from a chat invite: the computer plays that person.
+let opponent: string | null = null;
 
 // Same drawing as the original canvas component: dashed centre line, scores
 // in Arial, white puck and paddles on a grey court.
@@ -66,6 +69,7 @@ function reset() {
 
 function setMode(m: Mode) {
   mode = m;
+  opponent = null;
   history.replaceState(null, "", m === "friend" ? "#mode=friend" : location.pathname);
   for (const b of modeBtns) b.setAttribute("aria-pressed", String(b.dataset.mode === m));
   reset();
@@ -77,7 +81,9 @@ function loop() {
     if (game.gameStatus === GameStatus.FINISHED) {
       ended = true;
       const left = game.scoreLeft > game.scoreRight;
-      setStatus(mode === "computer" ? (left ? "You win!" : "The computer wins.") : (left ? "Left wins!" : "Right wins!"));
+      const them = opponent ?? "The computer";
+      setStatus(mode === "computer" ? (left ? "You win!" : `${them} wins.`) : (left ? "Left wins!" : "Right wins!"));
+      if (opponent) { chatApi.crowd.result(opponent, game.scoreLeft, game.scoreRight); opponent = null; }
       playBtn.textContent = "Play again";
     }
   }
@@ -98,6 +104,7 @@ function applyKeys() {
   }
 }
 addEventListener("keydown", (e) => {
+  if ((e.target as HTMLElement).closest?.("input, textarea")) return;
   if (["ArrowUp", "ArrowDown", "KeyW", "KeyS"].includes(e.code)) { e.preventDefault(); held[e.code] = true; applyKeys(); }
   else if (e.code === "Space" || e.code === "KeyP") { e.preventDefault(); paused || ended ? start() : pause(); }
 });
@@ -132,8 +139,18 @@ playBtn.addEventListener("click", () => (paused || ended ? start() : pause()));
 for (const b of modeBtns) b.addEventListener("click", () => setMode(b.dataset.mode as Mode));
 document.addEventListener("visibilitychange", () => { if (document.hidden && !paused) pause(); });
 
+// A game invite from the chat: the computer plays the person you invited.
+function play(name: string) {
+  setMode("computer");
+  opponent = name;
+  canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+  start();
+  setStatus(`You vs ${name}, played by the computer. First to 10.`);
+}
+const chatApi = mountChat(document.getElementById("chat")!, { play });
+
 // For the browser tests.
-(window as unknown as { pong: unknown }).pong = { get game() { return game; }, start, pause, setMode };
+(window as unknown as { pong: unknown }).pong = { get game() { return game; }, start, pause, setMode, play, chat: chatApi };
 
 setMode(mode);
 loop();
