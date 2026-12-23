@@ -17,7 +17,13 @@ execFileSync("npx", ["tsc", "--noEmit"], { stdio: "inherit" });
 mkdirSync("dist", { recursive: true });
 const out = await build({ entryPoints: ["src/main.ts"], bundle: true, format: "iife", minify: true, write: false, target: "es2020" });
 const js = out.outputFiles[0].text.replace(/<\/script/g, "<\\/script");
+// Colours, spacing and fonts come from the shared design tokens package, in
+// dark mode: the .dark block becomes the page's :root.
+const tokens = readFileSync("node_modules/@manuel-software/tokens/dist/tokens.css", "utf8")
+  .replace(/:root\s*\{[^}]*\}/, (light) => light.replace(/--(?!ms-font|radius|space)[a-z0-9-]+:[^;]+;\s*/g, ""))
+  .replace(".dark {", ":root {");
 const html = readFileSync("index.template.html", "utf8")
+  .replace("/*TOKENS*/", () => tokens)
   .replace("<!--APP-->", () => `<script>${js}</script>`)
   .replaceAll("__VERSION__", version)
   .replaceAll("__SITE_URL__", siteUrl);

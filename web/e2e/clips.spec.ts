@@ -12,8 +12,13 @@ const clips: { name: string; path: string; play: (page: import("@playwright/test
     name: "demo",
     path: "demo/",
     play: async (page) => {
-      await page.locator("#play").click();
-      await page.waitForTimeout(6000);
+      // The room talks, you invite kai from the chat and the match starts.
+      await page.waitForTimeout(2200);
+      await page.getByLabel("Message").pressSequentially("/invite kai", { delay: 60 });
+      await page.getByLabel("Message").press("Enter");
+      await page.waitForTimeout(900);
+      await page.locator("#chat .log").getByRole("button", { name: "Play" }).click();
+      await page.waitForTimeout(3600);
     },
   },
 ];
