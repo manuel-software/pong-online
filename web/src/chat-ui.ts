@@ -16,8 +16,9 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 };
 
-// Same idea as the original: each name keeps one colour.
-const COLORS = ["#7b93ff", "#f5a524", "#3fcf8e", "#f97066", "#c084fc", "#38bdf8"];
+// Same idea as the original: each name keeps one colour, one of the six
+// categorical colours of the design tokens (--palette-1..6 in demo.css).
+const COLORS = [1, 2, 3, 4, 5, 6].map((n) => `var(--palette-${n})`);
 const colorOf = (name: string) => COLORS[[...name].reduce((h, c) => h * 31 + c.charCodeAt(0), 7) % COLORS.length];
 
 export function mountChat(root: HTMLElement, hooks: ChatHooks) {
