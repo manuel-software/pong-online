@@ -1,0 +1,31 @@
+---
+title: Multiplayer
+description: "How the server ran Pong for two players: a matchmaking queue, one engine per match ticking 32 times a second, and the state broadcast to players and spectators over socket.io rooms."
+---
+
+The server code is in [server/](https://github.com/manuel-software/pong-online/tree/main/server). It is the NestJS module from the team app, kept as reference: it imports the app's user and auth modules, which are not part of this repo.
+
+```mermaid
+flowchart TB
+  q["/pong-queue: two players waiting"] -->|gameCreated| m["match id"]
+  p["players: key events"] -->|"/pong-game"| s["PongGameService: one engine per match"]
+  s -->|"update, 32 per second"| s
+  s -->|"getGameState to the match room"| v["players and spectators"]
+  s -->|"final score"| db[("PostgreSQL")]
+```
+
+## Matchmaking
+
+`pong-queue.gateway.ts` listens on the `/pong-queue` namespace. `joinQueue` adds the player; when two are waiting, `createMatch` stores a game row and sends both clients `gameCreated` with its id. A practice game against the computer skips the queue and starts one engine with a computer paddle.
+
+## The game loop
+
+`initializeGames` starts one `setInterval` at 32 ticks a second for all matches. Each tick it updates every running engine and emits `getGameState` to the match's room, so players and spectators receive the same state. Finished and suspended matches have their score written to the database.
+
+## Input
+
+Clients send only key events (`keyPressed`, `keyReleased` with the key code) on `/pong-game`. The server maps each player to a side and moves that paddle. The client never decides where the puck is, which is what keeps two players in sync and makes cheating from the browser pointless.
+
+## What the browser demo changes
+
+The demo runs the same engine in the page and calls `update()` from `requestAnimationFrame`. The network, the database and the login are gone; nothing else in the engine changed.

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pong online: play it in your browser</title>
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="version" content="__VERSION__">
+<meta name="description" content="Pong from a realtime multiplayer web app: the same game engine the server ran, playing in your browser against the computer or a friend, with the app's chat next to it. Works on phones.">
+<link rel="canonical" href="__SITE_URL__/demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pong online · manuel.software">
+<meta property="og:url" content="__SITE_URL__/demo/">
+<meta property="og:title" content="Pong online, in your browser">
+<meta property="og:description" content="The real game engine from a realtime multiplayer web app. Play the computer or a friend on one screen, on desktop or phone.">
+<meta property="og:image" content="__SITE_URL__/demo/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pong court with two paddles, a puck and the score">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pong online, in your browser">
+<meta name="twitter:description" content="The real game engine from a realtime multiplayer web app. Play the computer or a friend on one screen.">
+<meta name="twitter:image" content="__SITE_URL__/demo/og.jpg">
+<meta name="twitter:image:alt" content="A pong court with two paddles, a puck and the score">
+<meta name="author" content="Manuel Sousa">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>/*DEMO_CSS*/</style>
+<style>
+  body { min-height: 100dvh;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow-x: hidden; }
+  header { position: static; align-items: baseline; gap: var(--space-3); max-width: 1280px; margin: 0 auto var(--space-3); padding: 0; border: 0; background: none; }
+  h1 { font-size: 1.25rem; margin: 0; letter-spacing: -.01em; }
+  .tag { font: var(--text-meta) var(--ms-font-mono); color: var(--muted-foreground); border: 1px solid var(--border); border-radius: var(--radius-full); padding: 2px 8px; }
+  main { display: grid; gap: var(--space-4); max-width: 1280px; margin: 0 auto; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { main { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; } }
+  .arena { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  #court { width: min(100%, 900px, calc((100dvh - 170px) * 4 / 3)); aspect-ratio: 4 / 3; height: auto; border-radius: var(--radius); touch-action: none; display: block; border: 1px solid var(--border); }
+  .bar { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin: 0 0 var(--space-2); }
+  button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: var(--radius-full); border: 1px solid var(--secondary-button-border); background: var(--secondary); color: inherit; }
+  button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  #play, .play { background: var(--accent); border-color: var(--accent); color: var(--accent-foreground); }
+  #status { min-height: 1.5em; margin: 0 0 6px; text-align: center; }
+  p.help { color: var(--muted-foreground); font-size: var(--text-ui); max-width: 640px; text-align: center; margin: 6px 0 0; }
+  #chat { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); height: min(70dvh, 620px); min-height: 360px; }
+  #chat h2 { font-size: var(--text-body); margin: 0; padding: var(--space-3) var(--space-3) 0; }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+  .tab { min-height: 32px; padding: 0 12px; border-radius: var(--radius-full); font-size: var(--text-ui); white-space: nowrap; background: transparent; }
+  .tab[aria-selected="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .tab.unread::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--accent); margin-left: 6px; vertical-align: middle; }
+  .log { list-style: none; margin: 0; padding: var(--space-3); overflow-y: auto; flex: 1; font: var(--text-ui)/1.55 var(--ms-font-mono); }
+  .msg { margin: 0 0 2px; overflow-wrap: anywhere; }
+  .msg .at { color: var(--faint); margin-right: 6px; }
+  .msg .play { min-height: 28px; padding: 0 10px; font-size: var(--text-meta); margin-left: 4px; }
+  .msg.welcome { color: var(--info); } .msg.info { color: var(--palette-6); } .msg.joined { color: var(--success); }
+  .msg.left { color: var(--muted-foreground); } .msg.kicked, .msg.banned { color: var(--destructive); }
+  .msg.muted { color: var(--warning); } .msg.command { color: var(--muted-foreground); } .msg.game { color: var(--palette-5); }
+  form.say { display: flex; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-top: 1px solid var(--border); }
+  form.say input { flex: 1; min-width: 0; min-height: 44px; font: 16px var(--ms-font-mono); padding: 0 12px; border-radius: var(--radius-full); border: 1px solid var(--input); background: var(--background); color: inherit; }
+  .note { margin: 0; padding: 0 var(--space-3) var(--space-3); font-size: var(--text-meta); color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+<header><h1>Pong online</h1><span class="tag">demo</span></header>
+<main>
+<section class="arena" aria-label="Game">
+<div class="bar" role="group" aria-label="Opponent">
+  <button data-mode="computer" aria-pressed="true">Vs computer</button>
+  <button data-mode="friend" aria-pressed="false">Two players</button>
+  <button id="play">Play</button>
+</div>
+<p id="status" role="status"></p>
+<canvas id="court" width="800" height="600" aria-label="Pong court">Your browser can't show the game.</canvas>
+<p class="help">Keyboard: W and S or the arrow keys, Space to pause. Touch: hold your finger on your half of the court. This runs the same engine the multiplayer server ran, with the network taken out.</p>
+<p class="help">Build <code>__VERSION__</code> · <a href="../">docs</a> · <a href="https://github.com/manuel-software/pong-online">source</a></p>
+</section>
+<aside id="chat" aria-label="Chat">
+<h2>Chat</h2>
+<div class="tabs" role="tablist" aria-label="Rooms"></div>
+<ol class="log" aria-live="polite"></ol>
+<form class="say"><input aria-label="Message" placeholder="Say hi, or type /help" autocomplete="off" enterkeyhint="send"><button type="submit">Send</button></form>
+<p class="note">Demo: the chat rules are the app's, the people are made up and run in your browser. Try <code>/msg kai</code> or <code>/invite kai</code>.</p>
+</aside>
+</main>
+<!--APP-->
+</body>
+</html>

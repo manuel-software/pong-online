@@ -1,0 +1,33 @@
+---
+title: Chat
+description: "The chat from the team app: IRC-style rooms with owners, admins, mutes, bans, blocking, direct messages and game invites, running in the browser demo."
+---
+
+The team app had a chat next to the game. It worked like IRC: you type a line, and a line that starts with `/` is a command. The server checked every command against the room's rules, stored the room in PostgreSQL and pushed each message to the people in the room over socket.io.
+
+![The chat panel of the demo: the lounge with the owner, an admin, a join, a muted user and a game invite with a Play button](/assets/chat.png)
+
+## Try it
+
+The [demo](/demo/) has the chat on the right, or under the court on a phone. The rules are in [`chat/chat.ts`](https://github.com/manuel-software/pong-online/blob/main/chat/chat.ts): the same commands, privileges and replies as the server, kept in memory instead of a database. The other people in the room are a short script in the page, so they're made up and nothing leaves your browser.
+
+- Say something, and someone answers.
+- `/msg kai hi` opens a direct conversation in its own tab.
+- `/invite kai` posts a game invite with a Play button. Press it and the match starts, with the computer playing kai, who posts the result afterwards.
+- Ask for admin in the lounge, and the owner gives it to you. Then try `/mute noor 30` or `/kick sam`.
+
+## Rooms and privileges
+
+| Who | Shown as | Can |
+| --- | --- | --- |
+| Owner | `<@ana>` | everything an admin can, and can't be kicked, muted or banned |
+| Admin | `<+sam>` | `/admin`, `/remove`, `/kick`, `/mute`, `/unmute`, `/ban`, `/unban` |
+| Member | `<kai>` | talk, `/invite`, `/ownerlist`, `/adminlist` |
+
+Everyone can use the user commands anywhere: `/help`, `/create`, `/join`, `/leave`, `/msg`, `/block`, `/unblock`, `/blocklist`, `/showtime`. Room commands only work in a room, not in a direct conversation, and the reply says so.
+
+Mutes and bans last a number of seconds. A muted user stays in the room but can't talk; a banned user is removed and can't `/join` until the time is up. Blocking is personal: you stop seeing that user's messages, and they can't open a conversation with you.
+
+## What the demo leaves out
+
+Password rooms, ownership transfer, the flag list with reasons and history, logs from earlier sessions, and the date stamps. They needed the database and the user accounts, which stay with the private app.

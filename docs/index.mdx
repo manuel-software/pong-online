@@ -1,0 +1,37 @@
+---
+title: Pong, played over the network
+description: "Pong from a team-built realtime web app: one game engine that ran on a NestJS server and streamed each match over websockets, now playable in your browser against the computer or a friend."
+---
+
+<Hero
+  label="pong online"
+  title={<>Pong, played<br />over the network.</>}
+  lead="A personal learning project built by a small team: a single-page web app where people log in with OAuth and two-factor codes, queue for a match, and play Pong against each other in real time while the server runs the game. This site keeps the game engine and the multiplayer server code, and runs the same engine in your browser."
+  image="assets/demo.png"
+  imageAlt="The pong court in the browser demo, two paddles, a puck and the score"
+  github="https://github.com/manuel-software/pong-online"
+/>
+
+<Spec items={[["engine", "TypeScript, no dependencies"], ["server", "NestJS, socket.io, TypeORM, PostgreSQL"], ["client", "Vue 3, canvas"], ["demo", "the engine in the browser, no server"]]} />
+
+## Pages
+
+| Page | What it covers |
+| --- | --- |
+| [Play in the browser](/demo/) | the engine against the computer, or two players on one screen |
+| [Engine](/engine/) | the court, the puck, the paddles and the computer player |
+| [Multiplayer](/multiplayer/) | how the server ran one engine per match and streamed it over websockets |
+| [The team app](/team-app/) | what the full app did, and what stays out of this repo |
+
+## Quick start
+
+```bash
+git clone https://github.com/manuel-software/pong-online.git && cd pong-online
+make web     # builds web/dist/index.html, one self-contained file
+make docs    # this site, with the demo at /demo/
+make e2e     # Playwright: the demo on desktop and phone, plus the docs
+```
+
+## AI usage
+
+An assistant helped extract the engine and the multiplayer code from the team app, write the browser front end and its tests, and write these docs.

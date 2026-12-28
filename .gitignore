@@ -1,0 +1,15 @@
+node_modules/
+site/
+.serve/
+web/dist/
+web/test-results/
+web/playwright-report/
+web/screenshots/
+web/clips/
+website/out/
+website/.next/
+website/content/
+website/public/assets/
+website/public/demo/
+website/next-env.d.ts
+.env
