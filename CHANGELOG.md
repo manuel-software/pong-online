@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.1.2] - 2026-12-28
+
+- Demo page reads `demo.css` from `@manuel-software/tokens` 0.2.0: brand fonts, pill corners and the shared type sizes, chat status lines in the status colours and chat names in the six categorical colours
+- The demo's theme colour is the dark page background
+
 ## [1.1.1] - 2026-12-23
 
 - Docs site and link preview images read colours, fonts and radius from `@manuel-software/tokens` instead of copied values

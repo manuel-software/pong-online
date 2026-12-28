@@ -13,6 +13,6 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "@manuel-software/tokens": "0.1.0"
+    "@manuel-software/tokens": "^0.2.0"
   }
 }

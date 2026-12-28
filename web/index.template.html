@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -28,44 +28,44 @@
 <meta name="twitter:image" content="__SITE_URL__/demo/og.jpg">
 <meta name="twitter:image:alt" content="A pong court with two paddles, a puck and the score">
 <meta name="author" content="Manuel Sousa">
-<meta name="theme-color" content="#2b2b2b">
+<meta name="theme-color" content="#0a0a0b">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>/*DEMO_CSS*/</style>
 <style>
-/*TOKENS*/
-  :root { color-scheme: dark; font-family: var(--ms-font-sans); }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100dvh; background: var(--background); color: var(--foreground);
+  body { min-height: 100dvh;
     padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow-x: hidden; }
-  header { display: flex; align-items: baseline; gap: var(--space-3); max-width: 1280px; margin: 0 auto var(--space-3); }
+  header { position: static; align-items: baseline; gap: var(--space-3); max-width: 1280px; margin: 0 auto var(--space-3); padding: 0; border: 0; background: none; }
   h1 { font-size: 1.25rem; margin: 0; letter-spacing: -.01em; }
-  .tag { font: 12px var(--ms-font-mono); color: var(--muted-foreground); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; }
+  .tag { font: var(--text-meta) var(--ms-font-mono); color: var(--muted-foreground); border: 1px solid var(--border); border-radius: var(--radius-full); padding: 2px 8px; }
   main { display: grid; gap: var(--space-4); max-width: 1280px; margin: 0 auto; grid-template-columns: 1fr; }
   @media (min-width: 960px) { main { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; } }
   .arena { display: flex; flex-direction: column; align-items: center; min-width: 0; }
   #court { width: min(100%, 900px, calc((100dvh - 170px) * 4 / 3)); aspect-ratio: 4 / 3; height: auto; border-radius: var(--radius); touch-action: none; display: block; border: 1px solid var(--border); }
   .bar { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin: 0 0 var(--space-2); }
-  button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--secondary-button-border); background: var(--secondary); color: inherit; cursor: pointer; }
+  button { font: inherit; min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: var(--radius-full); border: 1px solid var(--secondary-button-border); background: var(--secondary); color: inherit; }
   button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
   #play, .play { background: var(--accent); border-color: var(--accent); color: var(--accent-foreground); }
   #status { min-height: 1.5em; margin: 0 0 6px; text-align: center; }
-  p.help a { color: var(--accent-text); }
-  p.help { color: var(--muted-foreground); font-size: .9rem; max-width: 640px; text-align: center; margin: 6px 0 0; }
+  p.help { color: var(--muted-foreground); font-size: var(--text-ui); max-width: 640px; text-align: center; margin: 6px 0 0; }
   #chat { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); height: min(70dvh, 620px); min-height: 360px; }
-  #chat h2 { font-size: .95rem; margin: 0; padding: var(--space-3) var(--space-3) 0; }
+  #chat h2 { font-size: var(--text-body); margin: 0; padding: var(--space-3) var(--space-3) 0; }
   .tabs { display: flex; gap: 4px; overflow-x: auto; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
-  .tab { min-height: 32px; padding: 0 12px; border-radius: 16px; font-size: .85rem; white-space: nowrap; background: transparent; }
+  .tab { min-height: 32px; padding: 0 12px; border-radius: var(--radius-full); font-size: var(--text-ui); white-space: nowrap; background: transparent; }
   .tab[aria-selected="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
-  .tab.unread::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 6px; vertical-align: middle; }
-  .log { list-style: none; margin: 0; padding: var(--space-3); overflow-y: auto; flex: 1; font: 13px/1.55 var(--ms-font-mono); }
+  .tab.unread::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--accent); margin-left: 6px; vertical-align: middle; }
+  .log { list-style: none; margin: 0; padding: var(--space-3); overflow-y: auto; flex: 1; font: var(--text-ui)/1.55 var(--ms-font-mono); }
   .msg { margin: 0 0 2px; overflow-wrap: anywhere; }
   .msg .at { color: var(--faint); margin-right: 6px; }
-  .msg .play { min-height: 28px; padding: 0 10px; font-size: 12px; margin-left: 4px; }
-  .msg.welcome { color: #38bdf8; } .msg.info { color: #7dd3fc; } .msg.joined { color: #3fcf8e; }
+  .msg .play { min-height: 28px; padding: 0 10px; font-size: var(--text-meta); margin-left: 4px; }
+  .msg.welcome { color: var(--info); } .msg.info { color: var(--palette-6); } .msg.joined { color: var(--success); }
   .msg.left { color: var(--muted-foreground); } .msg.kicked, .msg.banned { color: var(--destructive); }
-  .msg.muted { color: #f5a524; } .msg.command { color: var(--muted-foreground); } .msg.game { color: #c084fc; }
+  .msg.muted { color: var(--warning); } .msg.command { color: var(--muted-foreground); } .msg.game { color: var(--palette-5); }
   form.say { display: flex; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-top: 1px solid var(--border); }
-  form.say input { flex: 1; min-width: 0; min-height: 44px; font: 16px var(--ms-font-mono); padding: 0 12px; border-radius: 22px; border: 1px solid var(--input); background: var(--background); color: inherit; }
-  .note { margin: 0; padding: 0 var(--space-3) var(--space-3); font-size: .8rem; color: var(--muted-foreground); }
+  form.say input { flex: 1; min-width: 0; min-height: 44px; font: 16px var(--ms-font-mono); padding: 0 12px; border-radius: var(--radius-full); border: 1px solid var(--input); background: var(--background); color: inherit; }
+  .note { margin: 0; padding: 0 var(--space-3) var(--space-3); font-size: var(--text-meta); color: var(--muted-foreground); }
 </style>
 </head>
 <body>
